@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const { Schema } = mongoose;
+const validator = require('validator')
 
 const UserSchema = new Schema({ 
     firstName: {
@@ -13,12 +14,24 @@ const UserSchema = new Schema({
     emailId : {
         type: String,
         required: [ true, 'Email is required' ],
-        unique: [ true, 'Email already exists' ]
+        unique: [ true, 'Email already exists' ],
+        validate:{
+            validator:(value)=>{
+                return validator.isEmail(value)
+            },
+            message: props => `${props.value} is not a valid email !`
+        }
     },
     password: {
         type: String,
         required: [ true, 'Password is required' ],
-        minlength: [ 6, 'Password must be at least 6 characters long' ]
+        minlength: [ 6, 'Password must be at least 6 characters long' ],
+        validate:{
+            validator:(value)=>{
+                return validator.isStrongPassword(value)
+            },
+            message: props => `${props.value} is not a strong password !`
+        }
     },
     age: {
         type: Number,
@@ -28,8 +41,12 @@ const UserSchema = new Schema({
     gender: {
         type: String,
         required: [ true, 'Gender is required' ]
-    }
-})
+    },
+    
+},
+{ 
+    timestamps: true 
+  })
 // lastName: String is equivalent to lastName: { type: String }
 
 const UserModel = mongoose.model('User', UserSchema);
