@@ -8,6 +8,7 @@ const cookieParser = require("cookie-parser");
 const JWT = require("jsonwebtoken");
 const { ONE_DAY } = require("./constants/time");
 require("dotenv").config();
+mongoose.set("sanitizeFilter", true);
 const app = express();
 app.use(express.json());
 app.use(cookieParser());
@@ -63,6 +64,7 @@ app.post("/login", async (req, res) => {
 			httpOnly: true,
 			secure: process.env.NODE_ENV === "production",
 			maxAge: ONE_DAY,
+			sameSite: "strict",
 		});
 		res.send({ message: "Login successful" });
 	} catch (err) {
