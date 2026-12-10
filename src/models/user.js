@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const { Schema } = mongoose;
 const validator = require('validator')
+const {GENDER_VALUES} = require('../constants/gender')
 
 const UserSchema = new Schema({ 
     firstName: {
@@ -40,7 +41,11 @@ const UserSchema = new Schema({
     },
     gender: {
         type: String,
-        required: [ true, 'Gender is required' ]
+        enum: {
+            values:GENDER_VALUES,
+            message: '{VALUE} is not supported'
+        },
+        required: [true, 'Gender should be present' ]
     },
     
 },
