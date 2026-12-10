@@ -1,12 +1,16 @@
 const express = require('express');
 const bcrypt = require('bcrypt');
-const { isAdminAuthenticated, isUserAuthenticated } = require('./middlewares/auth');
+const { isAdminAuthenticated, userAuth } = require('./middlewares/auth');
 const {validationSignUpData} = require('./utils/validation');
 const connectDB = require('./config/database');
 const UserModel = require('./models/user');
+const cookieParser = require('cookie-parser');
+const JWT = require('jsonwebtoken');
+const { ONE_DAY,ONE_HOUR } = require('./constants/time');
 require('dotenv').config();
 const app = express();
 app.use(express.json());
+app.use(cookieParser());
 
 const PORT = process.env.PORT || 3000;
 
@@ -39,6 +43,7 @@ app.post('/login', async (req, res) => {
     // Handle login logic here
     
     try{
+        console.log(new Date(), "Login request received:");
         const {password, emailId} = req.body;
         // Check if email id exist or not 
 
@@ -52,6 +57,8 @@ app.post('/login', async (req, res) => {
         if(!isPasswordCorrect){
             throw new Error('Invalid credentials');
         }
+        const token = JWT.sign({userId:user._id}, process.env.JWT_SECRET, {expiresIn:ONE_DAY});
+        res.cookie('jwt', token, { httpOnly: true, secure: process.env.NODE_ENV === 'production',maxAge: ONE_DAY });
         res.send({message: "Login successful"})
 
     }
@@ -61,16 +68,15 @@ app.post('/login', async (req, res) => {
     }
 });
 
-app.get('/user',async (req,res)=>{
+app.get('/profile', userAuth, async (req, res) => {
+
     try{
-        const {emailId} = req.query;
-        console.log(req.query)
-        const user = await UserModel.findOne({emailId});
+        const user = req.user;
         res.send(user);
     }
     catch(err){
-        console.error("Error fetching users:", err);
-        res.status(500).send({message: "Internal server error"});
+        console.error("Error fetching profile:", err);
+        res.status(401).send({message: err.message});
     }
 })
 
