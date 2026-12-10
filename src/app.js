@@ -58,6 +58,7 @@ app.post("/login", async (req, res) => {
 		if (!isPasswordCorrect) {
 			throw new Error("Invalid credentials");
 		}
+		await user.createJWTAndCookie(res);
 		res.send({ message: "Login successful" });
 	} catch (err) {
 		console.error("Error during login:", err);
