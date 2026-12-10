@@ -1,5 +1,5 @@
 const JWT = require("jsonwebtoken");
-const UserModel = require("../models/user");
+const { UserModel } = require("../models/user");
 
 const isAdminAuthenticated = (req, res, next) => {
 	const isAdmin = false; // Replace with your actual admin check logic
@@ -17,9 +17,10 @@ const userAuth = async (req, res, next) => {
 			throw new Error("Unauthorized access");
 		}
 		const decoded = JWT.verify(jwtCookie, process.env.JWT_SECRET);
-		if (!decoded?.userId) {
+		if (typeof decoded?.userId !== "string" || decoded.userId.trim() === "") {
 			throw new Error("Unauthorized access");
 		}
+
 		const user = await UserModel.findById(decoded.userId);
 		if (!user) {
 			throw new Error("User not found");

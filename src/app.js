@@ -7,20 +7,22 @@ const {
 	validationLoginData,
 } = require("./utils/validation");
 const connectDB = require("./config/database");
-const UserModel = require("./models/user");
+const { UserModel } = require("./models/user");
 const cookieParser = require("cookie-parser");
+const sanitize = require("./middlewares/sanitize");
 require("dotenv").config();
 mongoose.set("sanitizeFilter", true);
 const app = express();
 app.use(express.json());
 app.use(cookieParser());
+app.use(sanitize); // Sanitize user input to prevent MongoDB Operator Injection
 
 const PORT = process.env.PORT || 3000;
 
 app.post("/signup", async (req, res) => {
 	// Handle signup logic here
 	try {
-		validationSignUpData(req);
+		validationSignUpData(req, res);
 		const { firstName, lastName, emailId, password, age, gender } = req.body;
 
 		const hashPassword = await bcrypt.hash(password, 10); // Hash the password before saving
@@ -45,8 +47,8 @@ app.post("/login", async (req, res) => {
 	// Handle login logic here
 
 	try {
+		validationLoginData(req, res);
 		const { password, emailId } = req.body;
-		validationLoginData(req);
 
 		//if not throw an generic error saying invalid credentials instead of saying email id not found to avoid user enumeration attacks
 		const user = await UserModel.findOne({ emailId });

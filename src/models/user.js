@@ -79,4 +79,4 @@ UserSchema.methods.createJWTAndCookie = async function (res) {
 
 const UserModel = mongoose.model("User", UserSchema);
 
-module.exports = UserModel;
+module.exports = { UserModel };
