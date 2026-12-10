@@ -20,7 +20,7 @@ const userAuth = async (req, res, next) => {
 		}
 		const decoded = JWT.verify(jwtCookie, process.env.JWT_SECRET);
 		console.log(decoded);
-		if (!decoded || !decoded.userId) {
+		if (!decoded?.userId) {
 			throw new Error("Unauthorized access");
 		}
 		const user = await UserModel.findById(decoded.userId);

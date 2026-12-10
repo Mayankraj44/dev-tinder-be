@@ -15,4 +15,17 @@ const validationSignUpData = (req) => {
 	}
 };
 
-module.exports = { validationSignUpData };
+const validationLoginData = (req) => {
+	const { emailId, password } = req.body;
+	if (!emailId || !password) {
+		throw new Error("Email and password are required");
+	}
+	if (typeof emailId !== "string" || typeof password !== "string") {
+		throw new Error("Email and password should be strings");
+	}
+	if (!validator.isEmail(emailId)) {
+		throw new Error("Invalid email");
+	}
+};
+
+module.exports = { validationSignUpData, validationLoginData };

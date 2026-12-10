@@ -1,12 +1,14 @@
 const express = require("express");
+const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
 const { userAuth } = require("./middlewares/auth");
-const { validationSignUpData } = require("./utils/validation");
+const {
+	validationSignUpData,
+	validationLoginData,
+} = require("./utils/validation");
 const connectDB = require("./config/database");
 const UserModel = require("./models/user");
 const cookieParser = require("cookie-parser");
-const JWT = require("jsonwebtoken");
-const { ONE_DAY } = require("./constants/time");
 require("dotenv").config();
 mongoose.set("sanitizeFilter", true);
 const app = express();
@@ -43,9 +45,8 @@ app.post("/login", async (req, res) => {
 	// Handle login logic here
 
 	try {
-		console.log(new Date(), "Login request received:");
 		const { password, emailId } = req.body;
-		// Check if email id exist or not
+		validationLoginData(req);
 
 		//if not throw an generic error saying invalid credentials instead of saying email id not found to avoid user enumeration attacks
 		const user = await UserModel.findOne({ emailId });
@@ -57,15 +58,6 @@ app.post("/login", async (req, res) => {
 		if (!isPasswordCorrect) {
 			throw new Error("Invalid credentials");
 		}
-		const token = JWT.sign({ userId: user._id }, process.env.JWT_SECRET, {
-			expiresIn: ONE_DAY,
-		});
-		res.cookie("jwt", token, {
-			httpOnly: true,
-			secure: process.env.NODE_ENV === "production",
-			maxAge: ONE_DAY,
-			sameSite: "strict",
-		});
 		res.send({ message: "Login successful" });
 	} catch (err) {
 		console.error("Error during login:", err);

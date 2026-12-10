@@ -2,6 +2,8 @@ const mongoose = require("mongoose");
 const { Schema } = mongoose;
 const validator = require("validator");
 const { GENDER_VALUES } = require("../constants/gender");
+const JWT = require("jsonwebtoken");
+const { ONE_DAY } = require("../constants/time");
 
 const UserSchema = new Schema(
 	{
@@ -54,6 +56,19 @@ const UserSchema = new Schema(
 	},
 );
 // lastName: String is equivalent to lastName: { type: String }
+
+UserSchema.methods.createJWTAndCookie = async function (res) {
+	const user = this;
+	const token = await JWT.sign({ userId: user._id }, process.env.JWT_SECRET, {
+		expiresIn: ONE_DAY,
+	});
+	res.cookie("jwt", token, {
+		httpOnly: true,
+		secure: process.env.NODE_ENV === "production",
+		maxAge: ONE_DAY,
+		sameSite: "strict",
+	});
+};
 
 const UserModel = mongoose.model("User", UserSchema);
 
