@@ -4,7 +4,13 @@
 	"main": "index.js",
 	"scripts": {
 		"start": "node src/app.js",
-		"dev": "nodemon src/app.js"
+		"dev": "nodemon src/app.js",
+		"prepare": "husky"
+	},
+	"lint-staged": {
+		"*.{js,ts,cjs,mjs,jsx,tsx,json,jsonc,css}": [
+			"biome check --write --no-errors-on-unmatched"
+		]
 	},
 	"author": "Mayank Raj",
 	"license": "ISC",
@@ -20,6 +26,8 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.10",
+		"husky": "^9.1.7",
+		"lint-staged": "^17.7.0",
 		"nodemon": "^3.1.14"
 	}
 }

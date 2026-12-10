@@ -18,6 +18,14 @@
 			"preset": "recommended",
 			"complexity": {
 				"noUselessThisAlias": "off"
+			},
+			"suspicious": {
+				"noConsole": {
+					"level": "error",
+					"options": {
+						"allow": ["warn", "error"]
+					}
+				}
 			}
 		}
 	},

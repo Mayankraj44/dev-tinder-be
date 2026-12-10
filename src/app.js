@@ -85,6 +85,7 @@ app.use("/", (err, req, res, next) => {
 connectDB()
 	.then(() => {
 		app.listen(PORT, () => {
+			// biome-ignore lint/suspicious/noConsole: <explanation>
 			console.log(`Server is running on port http://localhost:${PORT}`);
 		});
 	})
