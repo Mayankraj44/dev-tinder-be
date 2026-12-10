@@ -10,14 +10,18 @@ const UserSchema = new Schema(
 		firstName: {
 			type: String,
 			required: [true, "First name is required"],
+			trim: true,
 		},
 		lastName: {
 			type: String,
 			required: [true, "Last name is required"],
+			trim: true,
 		},
 		emailId: {
 			type: String,
 			required: [true, "Email is required"],
+			trim: true,
+			lowercase: true,
 			unique: [true, "Email already exists"],
 			validate: {
 				validator: (value) => {
@@ -41,6 +45,7 @@ const UserSchema = new Schema(
 			type: Number,
 			required: [true, "Age is required"],
 			min: [18, "Age must be at least 18"],
+			trim: true,
 		},
 		gender: {
 			type: String,
@@ -48,6 +53,8 @@ const UserSchema = new Schema(
 				values: GENDER_VALUES,
 				message: "{VALUE} is not supported",
 			},
+			trim: true,
+			lowercase: true,
 			required: [true, "Gender should be present"],
 		},
 	},
