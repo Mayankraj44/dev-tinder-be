@@ -1,6 +1,6 @@
 const { z } = require("zod");
 const validator = require("validator");
-const { GENDER_VALUES } = require("../constants/gender");
+const { GENDER_VALUES } = require("../constants/enums");
 const createUserInputSchema = z
 	.object({
 		firstName: z

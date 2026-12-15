@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 const { Schema } = mongoose;
 const validator = require("validator");
-const { GENDER_VALUES } = require("../constants/gender");
+const { GENDER_VALUES } = require("../constants/enums");
 const JWT = require("jsonwebtoken");
 const { ONE_DAY } = require("../constants/time");
 const { JWT_KEY } = require("../constants/constants");
