@@ -31,5 +31,8 @@
 		"husky": "^9.1.7",
 		"lint-staged": "^17.7.0",
 		"nodemon": "^3.1.14"
+	},
+	"allowScripts": {
+		"bcrypt@6.0.0": true
 	}
 }
