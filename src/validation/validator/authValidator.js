@@ -1,9 +1,7 @@
 const {
 	createUserInputSchema,
 	emailSchema,
-	profileUpdateSchema,
-	passwordUpdateSchema,
-} = require("./validatorSchema");
+} = require("../validation-schema/authValidationSchema");
 const validationSignUpData = (req, res) => {
 	const result = createUserInputSchema.safeParse(req.body);
 	if (!result.success) {
@@ -20,22 +18,6 @@ const validationLoginData = (req, res) => {
 	req.body = result.data; // Update req.body with the validated data
 };
 
-const validationProfileUpdate = (req, res) => {
-	const result = profileUpdateSchema.safeParse(req.body);
-	if (!result.success) {
-		return throwValidationError(result, res);
-	}
-	req.body = result.data; // Update req.body with the validated data
-};
-
-const validateUpdatePassword = (req, res) => {
-	const result = passwordUpdateSchema.safeParse(req.body);
-	if (!result.success) {
-		return throwValidationError(result, res);
-	}
-	req.body = result.data;
-};
-
 const throwValidationError = (result, res) => {
 	return res.status(400).json({
 		message: "Validation failed",
@@ -50,6 +32,4 @@ const throwValidationError = (result, res) => {
 module.exports = {
 	validationSignUpData,
 	validationLoginData,
-	validationProfileUpdate,
-	validateUpdatePassword,
 };

@@ -1,12 +1,13 @@
 const express = require("express");
-const {
-	validationSignUpData,
-	validationLoginData,
-} = require("../utils/validation");
 const bcrypt = require("bcrypt");
 const { UserModel } = require("../models/user");
 const { userAuth } = require("../middlewares/auth");
 const { JWT_KEY } = require("../constants/constants");
+
+const {
+	validationSignUpData,
+	validationLoginData,
+} = require("../validation/validator/authValidator");
 const authRouter = express.Router();
 
 authRouter.post("/signup", async (req, res) => {

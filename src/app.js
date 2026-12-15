@@ -1,17 +1,11 @@
 const express = require("express");
 const mongoose = require("mongoose");
-const bcrypt = require("bcrypt");
-const { userAuth } = require("./middlewares/auth");
-const {
-	validationSignUpData,
-	validationLoginData,
-} = require("./utils/validation");
 const connectDB = require("./config/database");
-const { UserModel } = require("./models/user");
 const cookieParser = require("cookie-parser");
 const sanitize = require("./middlewares/sanitize");
 const authRouter = require("./routes/auth");
 const profileRouter = require("./routes/profile");
+const { connectionRequestRouter } = require("./routes/connection");
 require("dotenv").config();
 mongoose.set("sanitizeFilter", true);
 const app = express();
@@ -23,6 +17,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use("/", authRouter);
 app.use("/", profileRouter);
+app.use("/", connectionRequestRouter);
 
 app.use("/", (err, req, res, next) => {
 	console.error("2 error handler:", err.stack || err.message);

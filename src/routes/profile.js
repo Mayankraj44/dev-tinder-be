@@ -3,7 +3,7 @@ const { userAuth } = require("../middlewares/auth");
 const {
 	validationProfileUpdate,
 	validateUpdatePassword,
-} = require("../utils/validation");
+} = require("../validation/validator/profileValidator");
 const profileRouter = express.Router();
 const bcrypt = require("bcrypt");
 
