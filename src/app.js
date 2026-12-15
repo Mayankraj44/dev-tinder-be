@@ -15,7 +15,7 @@ const profileRouter = require("./routes/profile");
 require("dotenv").config();
 mongoose.set("sanitizeFilter", true);
 const app = express();
-app.use(express.json());
+app.use(express.json({ limit: "20kb" }));
 app.use(cookieParser());
 app.use(sanitize); // Sanitize user input to prevent MongoDB Operator Injection
 

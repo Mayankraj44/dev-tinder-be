@@ -21,13 +21,6 @@ const validationLoginData = (req, res) => {
 };
 
 const validationProfileUpdate = (req, res) => {
-	const allowedFields = ["firstName", "lastName", "age", "gender"];
-	const isUpdateAllowed = Object.keys(req.body).every((keyName) =>
-		allowedFields.includes(keyName),
-	);
-	if (!isUpdateAllowed) {
-		return res.status(400).json({ message: "Invalid Edit Request" });
-	}
 	const result = profileUpdateSchema.safeParse(req.body);
 	if (!result.success) {
 		return throwValidationError(result, res);
