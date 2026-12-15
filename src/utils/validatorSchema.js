@@ -52,4 +52,50 @@ const emailSchema = z.object({
 		.string({ error: "Password is required" })
 		.min(1, "Password is required"),
 });
-module.exports = { createUserInputSchema, emailSchema };
+
+const profileUpdateSchema = z.object({
+	firstName: z
+		.string({ required_error: "First name is required" })
+		.trim()
+		.min(1, "First name is required")
+		.optional(),
+
+	lastName: z
+		.string({ required_error: "Last name is required" })
+		.trim()
+		.min(1, "Last name is required")
+		.optional(),
+
+	age: z
+		.number({
+			required_error: "Age is required",
+			invalid_type_error: "Age must be a number",
+		})
+		.min(18, "Age must be at least 18")
+		.optional(),
+
+	gender: z
+		.string({ required_error: "Gender should be present" })
+		.trim()
+		.toLowerCase()
+		.refine((val) => GENDER_VALUES.includes(val), {
+			message: "Unsupported gender value",
+		})
+		.optional(),
+});
+
+const passwordUpdateSchema = z.object({
+	oldPassword: z.string({ required_error: "Password is required" }),
+	newPassword: z
+		.string({ required_error: "Password is required" })
+		.min(6, "Password must be at least 6 characters long")
+		.refine((val) => validator.isStrongPassword(val), {
+			message: "Password is not strong enough",
+		}),
+});
+module.exports = {
+	createUserInputSchema,
+	emailSchema,
+	profileUpdateSchema,
+	passwordUpdateSchema,
+};

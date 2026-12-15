@@ -24,16 +24,6 @@ const PORT = process.env.PORT || 3000;
 app.use("/", authRouter);
 app.use("/", profileRouter);
 
-authRouter.get("/profile", userAuth, async (req, res) => {
-	try {
-		const user = req.user;
-		res.send(user);
-	} catch (err) {
-		console.error("Error fetching profile:", err);
-		res.status(401).send({ message: err.message });
-	}
-});
-
 app.use("/", (err, req, res, next) => {
 	console.error("2 error handler:", err.stack || err.message);
 	res.status(err.code || 500).send(err.message || "Something broke!");
