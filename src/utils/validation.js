@@ -1,5 +1,3 @@
-const validator = require("validator");
-
 const { createUserInputSchema, emailSchema } = require("./validatorSchema");
 const validationSignUpData = (req, res) => {
 	const result = createUserInputSchema.safeParse(req.body);

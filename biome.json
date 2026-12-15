@@ -26,6 +26,10 @@
 						"allow": ["warn", "error"]
 					}
 				}
+			},
+			"correctness": {
+				"noUnusedImports": "error",
+				"noUnusedFunctionParameters": "warn"
 			}
 		}
 	},
