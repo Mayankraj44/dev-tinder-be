@@ -1,22 +1,43 @@
 const {
 	validateConnectionSchema,
+	validateConnectionReviewSchema,
 } = require("../validation-schema/connectionSchema");
 
 const validationConnectRequest = (req, res) => {
 	const fromUserId = req.user._id;
 	const toUserId = req.params.toUserId;
 	const status = req.params.status;
+	if (fromUserId.equals(toUserId)) {
+		return res
+			.status(400)
+			.json({ message: "Cant send connection request to yourself" });
+	}
 	const result = validateConnectionSchema.safeParse({
 		fromUserId,
 		toUserId,
 		status,
 	});
 	if (!result.success) {
-		return throwValidationError(result, res);
+		throwValidationError(result, res);
+		return false;
 	}
-	if (fromUserId.equals()) {
-		res.send(400).json({ message: "Cant send connection request to yourself" });
+	return true;
+};
+
+const validationConnectReviewRequest = (req, res) => {
+	const toUserId = req.user._id;
+	const requestId = req.params.requestId;
+	const status = req.params.status;
+	const result = validateConnectionReviewSchema.safeParse({
+		toUserId,
+		status,
+		requestId,
+	});
+	if (!result.success) {
+		throwValidationError(result, res);
+		return false;
 	}
+	return true;
 };
 
 const throwValidationError = (result, res) => {
@@ -30,4 +51,4 @@ const throwValidationError = (result, res) => {
 	});
 };
 
-module.exports = { validationConnectRequest };
+module.exports = { validationConnectRequest, validationConnectReviewRequest };
