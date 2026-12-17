@@ -19,7 +19,9 @@ profileRouter.get("/profile", userAuth, async (req, res) => {
 
 profileRouter.patch("/profile/update", userAuth, async (req, res) => {
 	try {
-		validationProfileUpdate(req, res);
+		if (!validationProfileUpdate(req, res)) {
+			return;
+		}
 		const loggedInUser = req.user;
 		const newData = req.body;
 		Object.keys(newData).forEach((keyName) => {
@@ -35,7 +37,9 @@ profileRouter.patch("/profile/update", userAuth, async (req, res) => {
 
 profileRouter.patch("/profile/update-password", userAuth, async (req, res) => {
 	try {
-		validateUpdatePassword(req, res);
+		if (!validateUpdatePassword(req, res)) {
+			return;
+		}
 		const loggedInUser = req.user;
 		const oldPassword = req.body.oldPassword;
 		const currentPassword = req.user.password;

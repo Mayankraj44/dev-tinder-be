@@ -5,17 +5,21 @@ const {
 const validationSignUpData = (req, res) => {
 	const result = createUserInputSchema.safeParse(req.body);
 	if (!result.success) {
-		return throwValidationError(result, res);
+		throwValidationError(result, res);
+		return false;
 	}
 	req.body = result.data; // Update req.body with the validated data
+	return true;
 };
 
 const validationLoginData = (req, res) => {
 	const result = emailSchema.safeParse(req.body);
 	if (!result.success) {
-		return throwValidationError(result, res);
+		throwValidationError(result, res);
+		return false;
 	}
 	req.body = result.data; // Update req.body with the validated data
+	return true;
 };
 
 const throwValidationError = (result, res) => {

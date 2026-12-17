@@ -13,7 +13,9 @@ const authRouter = express.Router();
 authRouter.post("/signup", async (req, res) => {
 	// Handle signup logic here
 	try {
-		validationSignUpData(req, res);
+		if (!validationSignUpData(req, res)) {
+			return;
+		}
 		const { firstName, lastName, emailId, password, age, gender } = req.body;
 
 		const hashPassword = await bcrypt.hash(password, 10); // Hash the password before saving
@@ -38,7 +40,9 @@ authRouter.post("/login", async (req, res) => {
 	// Handle login logic here
 
 	try {
-		validationLoginData(req, res);
+		if (!validationLoginData(req, res)) {
+			return;
+		}
 		const { password, emailId } = req.body;
 
 		//if not throw an generic error saying invalid credentials instead of saying email id not found to avoid user enumeration attacks

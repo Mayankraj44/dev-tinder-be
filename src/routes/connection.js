@@ -61,7 +61,9 @@ connectionRequestRouter.post(
 	userAuth,
 	async (req, res) => {
 		try {
-			validationConnectReviewRequest(req, res);
+			if (!validationConnectReviewRequest(req, res)) {
+				return;
+			}
 			const toUserId = req.user._id;
 			const requestId = req.params.requestId;
 			const status = req.params.status;

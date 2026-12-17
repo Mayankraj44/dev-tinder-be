@@ -6,17 +6,21 @@ const {
 const validationProfileUpdate = (req, res) => {
 	const result = profileUpdateSchema.safeParse(req.body);
 	if (!result.success) {
-		return throwValidationError(result, res);
+		throwValidationError(result, res);
+		return false;
 	}
 	req.body = result.data; // Update req.body with the validated data
+	return true;
 };
 
 const validateUpdatePassword = (req, res) => {
 	const result = passwordUpdateSchema.safeParse(req.body);
 	if (!result.success) {
-		return throwValidationError(result, res);
+		throwValidationError(result, res);
+		return false;
 	}
 	req.body = result.data;
+	return true;
 };
 
 const throwValidationError = (result, res) => {

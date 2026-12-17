@@ -8,9 +8,10 @@ const validationConnectRequest = (req, res) => {
 	const toUserId = req.params.toUserId;
 	const status = req.params.status;
 	if (fromUserId.equals(toUserId)) {
-		return res
+		res
 			.status(400)
 			.json({ message: "Cant send connection request to yourself" });
+		return false;
 	}
 	const result = validateConnectionSchema.safeParse({
 		fromUserId,
