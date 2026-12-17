@@ -6,7 +6,7 @@ const {
 	validationConnectReviewRequest,
 } = require("../validation/validator/connectionValidator");
 const { UserModel } = require("../models/user");
-const { RequestConnectionModel } = require("../models/connectRequest");
+const { ConnectionRequestModel } = require("../models/connectRequest");
 const { CONNECTION_STATUS_TYPES } = require("../constants/enums");
 
 connectionRequestRouter.post(
@@ -25,7 +25,7 @@ connectionRequestRouter.post(
 			if (!toUser) {
 				throw new Error("User not found");
 			}
-			const existingConnectionRequest = await RequestConnectionModel.findOne({
+			const existingConnectionRequest = await ConnectionRequestModel.findOne({
 				$or: [
 					{
 						fromUserId,
@@ -41,7 +41,7 @@ connectionRequestRouter.post(
 				throw new Error("A Connection Requestion is already present");
 			}
 
-			const connection = new RequestConnectionModel({
+			const connection = new ConnectionRequestModel({
 				fromUserId,
 				toUserId,
 				status,
@@ -67,7 +67,7 @@ connectionRequestRouter.post(
 			const toUserId = req.user._id;
 			const requestId = req.params.requestId;
 			const status = req.params.status;
-			const connectionRequest = await RequestConnectionModel.findOne({
+			const connectionRequest = await ConnectionRequestModel.findOne({
 				_id: requestId,
 				toUserId: toUserId,
 				status: CONNECTION_STATUS_TYPES.INTERESTED,

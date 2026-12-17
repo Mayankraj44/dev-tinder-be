@@ -6,6 +6,7 @@ const sanitize = require("./middlewares/sanitize");
 const authRouter = require("./routes/auth");
 const profileRouter = require("./routes/profile");
 const { connectionRequestRouter } = require("./routes/connection");
+const { userRouter } = require("./routes/user");
 require("dotenv").config();
 mongoose.set("sanitizeFilter", true);
 const app = express();
@@ -18,6 +19,7 @@ const PORT = process.env.PORT || 3000;
 app.use("/", authRouter);
 app.use("/", profileRouter);
 app.use("/", connectionRequestRouter);
+app.use("/", userRouter);
 
 app.use("/", (err, req, res, next) => {
 	console.error("2 error handler:", err.stack || err.message);

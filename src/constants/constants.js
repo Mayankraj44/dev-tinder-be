@@ -1,3 +1,5 @@
 const JWT_KEY = "jwt";
 
-module.exports = { JWT_KEY };
+const CONENCTION_SAFE_VALUES = ["firstName", "lastName", "gender", "age"];
+
+module.exports = { JWT_KEY, CONENCTION_SAFE_VALUES };

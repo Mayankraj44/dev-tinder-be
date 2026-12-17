@@ -1,14 +1,17 @@
 const mongoose = require("mongoose");
 const { CONNECTION_REQUEST_VALUES } = require("../constants/enums");
+const { USER_MODAL_NAME } = require("./user");
 const { Schema } = mongoose;
 const connectionRequestSchema = new Schema(
 	{
 		fromUserId: {
 			type: mongoose.SchemaTypes.ObjectId,
+			ref: USER_MODAL_NAME,
 			required: true,
 		},
 		toUserId: {
 			type: mongoose.SchemaTypes.ObjectId,
+			ref: USER_MODAL_NAME,
 			required: true,
 		},
 		status: {
@@ -36,9 +39,11 @@ connectionRequestSchema.pre("save", function () {
 	}
 });
 
-const RequestConnectionModel = mongoose.model(
-	"connectionRequest",
+const CONNECTION_REQUEST_MODAL_NAME = "connectionRequest";
+
+const ConnectionRequestModel = mongoose.model(
+	CONNECTION_REQUEST_MODAL_NAME,
 	connectionRequestSchema,
 );
 
-module.exports = { RequestConnectionModel };
+module.exports = { ConnectionRequestModel, CONNECTION_REQUEST_MODAL_NAME };
