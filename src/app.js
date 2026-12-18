@@ -9,6 +9,8 @@ const { connectionRequestRouter } = require("./routes/connection");
 const { userRouter } = require("./routes/user");
 require("dotenv").config();
 mongoose.set("sanitizeFilter", true);
+//makes Mongoose sanitize query operators
+// So explictly trust the query made by server
 const app = express();
 app.use(express.json({ limit: "20kb" }));
 app.use(cookieParser());
